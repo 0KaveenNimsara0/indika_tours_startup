@@ -47,6 +47,16 @@ If not installed, download from [git-scm.com](https://git-scm.com).
 npm -v
 ```
 
+### Install pnpm (do this once, globally)
+```bash
+npm install -g pnpm
+
+# Verify pnpm is installed
+pnpm -v
+```
+
+> ✅ After this, use `pnpm` for everything instead of `npm`. It is faster, saves disk space, and works identically with Next.js and Vercel.
+
 ---
 
 ## 2. Create the Next.js Project
@@ -55,7 +65,7 @@ If you already created your Next.js project, skip to step 3.
 
 ```bash
 # Create a new Next.js project with TypeScript and Tailwind CSS
-npx create-next-app@latest indika-tours \
+pnpm dlx create-next-app@latest indika-tours \
   --typescript \
   --tailwind \
   --eslint \
@@ -85,7 +95,7 @@ When prompted, answer:
 # Tailwind CSS and TypeScript are already included by create-next-app.
 
 # Optional: install these if you want form handling later
-npm install @formspree/react     # for contact form (free tier)
+pnpm add @formspree/react     # for contact form (free tier)
 ```
 
 ---
@@ -596,7 +606,7 @@ export default function ContactForm() {
 Good for a fully React-controlled form with custom success states:
 
 ```bash
-npm install emailjs-com
+pnpm add emailjs-com
 ```
 
 ```tsx
@@ -622,7 +632,7 @@ Once your site is ready, generate the static files:
 cd indika-tours
 
 # Build and export
-npm run build
+pnpm build
 ```
 
 If successful, you'll see an `/out` folder created containing:
@@ -645,11 +655,8 @@ out/
 ### Test locally before deploying
 
 ```bash
-# Install a simple static server
-npm install -g serve
-
-# Serve the /out folder
-serve out
+# Serve the /out folder (no install needed — pnpm dlx runs it directly)
+pnpm dlx serve out
 
 # Open http://localhost:3000 in your browser
 ```
@@ -699,7 +706,7 @@ git push
 
 ### Option A — Drag and drop (no GitHub needed)
 
-1. Run `npm run build` to generate the `/out` folder
+1. Run `pnpm build` to generate the `/out` folder
 2. Go to [netlify.com](https://netlify.com) → sign up free
 3. On the dashboard, drag and drop your `/out` folder onto the page
 4. Your site is live immediately at a random `*.netlify.app` URL
@@ -709,7 +716,7 @@ git push
 1. Go to [netlify.com](https://netlify.com) → **"Add new site"** → **"Import from Git"**
 2. Connect your GitHub account → select `indika-tours`
 3. Set build settings:
-   - **Build command:** `npm run build`
+   - **Build command:** `pnpm build`
    - **Publish directory:** `out`
 4. Click **"Deploy site"**
 
@@ -723,7 +730,7 @@ Add this to your `package.json` scripts:
 {
   "scripts": {
     "build": "next build",
-    "deploy": "npm run build && touch out/.nojekyll && gh-pages -d out"
+    "deploy": "pnpm build && touch out/.nojekyll && gh-pages -d out"
   }
 }
 ```
@@ -731,8 +738,8 @@ Add this to your `package.json` scripts:
 Then:
 
 ```bash
-npm install gh-pages --save-dev
-npm run deploy
+pnpm add -D gh-pages
+pnpm deploy
 ```
 
 Go to your GitHub repo → **Settings** → **Pages** → set source to `gh-pages` branch.
@@ -926,7 +933,7 @@ As the business grows, here are zero-cost ways to add more features:
 ### Add a sitemap (good for Google SEO)
 
 ```bash
-npm install next-sitemap
+pnpm add next-sitemap
 ```
 
 ```js
@@ -948,16 +955,16 @@ module.exports = {
 
 ```bash
 # Start development server (live preview at localhost:3000)
-npm run dev
+pnpm dev
 
 # Check for TypeScript errors
-npx tsc --noEmit
+pnpm dlx tsc --noEmit
 
 # Build static site (creates /out folder)
-npm run build
+pnpm build
 
 # Test the built static site locally
-npx serve out
+pnpm dlx serve out
 
 # Push changes to GitHub (triggers auto-deploy on Vercel)
 git add .
@@ -970,7 +977,8 @@ git push
 ## Summary Checklist
 
 - [ ] Node.js v18+ installed
-- [ ] Project created with `create-next-app`
+- [ ] pnpm installed globally (`npm install -g pnpm`)
+- [ ] Project created with `pnpm dlx create-next-app@latest`
 - [ ] `output: "export"` added to `next.config.ts`
 - [ ] `images: { unoptimized: true }` added to `next.config.ts`
 - [ ] Custom colours added to `tailwind.config.ts`
@@ -979,7 +987,7 @@ git push
 - [ ] `app/layout.tsx` updated with fonts and metadata
 - [ ] `globals.css` updated with animations
 - [ ] Contact form connected to Web3Forms or Formspree
-- [ ] `npm run build` runs without errors
+- [ ] `pnpm build` runs without errors
 - [ ] `/out` folder generated
 - [ ] Pushed to GitHub
 - [ ] Connected to Vercel
@@ -989,4 +997,4 @@ git push
 ---
 
 *Guide written for Indika Tours — Sri Lanka's boutique travel brand.*
-*Stack: Next.js 15 · TypeScript · Tailwind CSS · Static Export · Vercel (free)*
+*Stack: Next.js 15 · TypeScript · Tailwind CSS · pnpm · Static Export · Vercel (free)*
