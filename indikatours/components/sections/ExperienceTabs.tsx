@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Icons, TEAL, SAND, CORAL, CORAL_DARK } from "../icons";
 import { experienceTabs } from "@/lib/constants";
 import { useInView } from "@/lib/utils";
 
 export default function ExperienceTabs() {
   const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % experienceTabs.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   const { ref, inView } = useInView();
   const exp = experienceTabs[active];
   const iconMap: Record<string, React.ReactNode> = { Temple: <Icons.Temple />, Mountain: <Icons.Mountain />, Waves: <Icons.Waves />, Compass: <Icons.Compass /> };
@@ -29,7 +37,7 @@ export default function ExperienceTabs() {
             </button>
           ))}
         </div>
-        <div key={active} className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center" style={{ animation: "fadeIn 0.4s ease" }}>
+        <div key={active} className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center" style={{ animation: "slideLeft 0.5s ease-out forwards" }}>
           <div>
             <h3 className="font-bold text-3xl text-teal-950 mb-4 leading-tight" style={{ fontFamily: "var(--font-display)" }}>{exp.headline}</h3>
             <p className="text-teal-800/70 leading-relaxed mb-7">{exp.desc}</p>
