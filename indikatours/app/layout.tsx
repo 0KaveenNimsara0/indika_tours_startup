@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     "boutique tours Sri Lanka",
     "Indika Tours",
   ],
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/logo.jpeg",
+  },
   openGraph: {
     title: "Indika Tours — Discover Sri Lanka",
     description: "Handcrafted Sri Lanka journeys. Local expertise. Unforgettable memories.",

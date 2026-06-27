@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-teal-950 text-sm" style={{ background: "linear-gradient(135deg,#A8DADC,#0D6E6E)" }}>IT</div>
+              <img src="/logo.jpeg" alt="Indika Tours Logo" className="w-10 h-10 object-contain rounded-full border border-teal-800" />
               <span className="text-white font-bold text-xl" style={{ fontFamily: "'Playfair Display', serif" }}>Indika Tours</span>
             </div>
             <p className="text-teal-400/60 text-sm leading-relaxed max-w-xs mb-6">Sri Lanka&apos;s most trusted boutique travel partner since 2006. We go beyond itineraries to craft experiences that stay with you.</p>
