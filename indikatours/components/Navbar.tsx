@@ -16,17 +16,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
   const navLinks = [
-    { name: "Destinations", href: "#destinations" },
-    { name: "Experiences", href: "#experiences" },
-    { name: "Packages", href: "#packages" },
-    { name: "About", href: "#about" },
+    { name: "Home", href: "/" },
+    {name: "Airport Transport", href: "/airport-transport"},
+    { name: "Destinations", href: "/destinations" },
+    { name: "Tours", href: "/tours" },
+    { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" }
   ];
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-teal-950/96 backdrop-blur-md shadow-xl py-3" : "bg-transparent py-5"}`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3" onClick={() => {window.location.href = "/"}} style={{ cursor: "pointer" }}>
           <div className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-teal-950 text-sm" style={{ background: "linear-gradient(135deg,#A8DADC,#0D6E6E)" }}>IT</div>
           <span className="text-white font-bold text-xl tracking-wide" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Indika Tours</span>
         </div>
