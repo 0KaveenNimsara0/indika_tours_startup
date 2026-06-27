@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 
+
 const Icons = {
   Menu: () => <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/></svg>,
   Close: () => <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>,
@@ -14,6 +15,14 @@ export default function Navbar() {
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
+  const navLinks = [
+    { name: "Destinations", href: "#destinations" },
+    { name: "Experiences", href: "#experiences" },
+    { name: "Packages", href: "#packages" },
+    { name: "About", href: "#about" },
+    { name: "Contact", href: "/contact" }
+  ];
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-teal-950/96 backdrop-blur-md shadow-xl py-3" : "bg-transparent py-5"}`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -22,8 +31,8 @@ export default function Navbar() {
           <span className="text-white font-bold text-xl tracking-wide" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Indika Tours</span>
         </div>
         <div className="hidden md:flex items-center gap-8">
-          {["Destinations", "Experiences", "Packages", "About", "Blog"].map(item => (
-            <a key={item} href="#" className="text-teal-100/75 hover:text-white text-sm font-medium transition-colors duration-200 hover:underline underline-offset-4">{item}</a>
+          {navLinks.map(item => (
+            <a key={item.name} href={item.href} className="text-teal-100/75 hover:text-white text-sm font-medium transition-colors duration-200 hover:underline underline-offset-4">{item.name}</a>
           ))}
         </div>
         <div className="hidden md:flex items-center gap-3">
@@ -34,10 +43,10 @@ export default function Navbar() {
       </div>
       {menuOpen && (
         <div className="md:hidden bg-teal-950/98 backdrop-blur px-6 pb-8 pt-4 space-y-4">
-          {["Destinations", "Experiences", "Packages", "About", "Blog"].map(item => (
-            <a key={item} href="#" className="block text-teal-100/80 hover:text-white text-base py-2.5 border-b border-teal-800/40 font-medium">{item}</a>
+          {navLinks.map(item => (
+            <a key={item.name} href={item.href} onClick={() => setMenuOpen(false)} className="block text-teal-100/80 hover:text-white text-base py-2.5 border-b border-teal-800/40 font-medium">{item.name}</a>
           ))}
-          <a href="#contact" className="inline-block mt-3 text-white font-semibold px-6 py-3 rounded-full" style={{ backgroundColor: "#E76F51" }}>Plan My Trip</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="inline-block mt-3 text-white font-semibold px-6 py-3 rounded-full" style={{ backgroundColor: "#E76F51" }}>Plan My Trip</a>
         </div>
       )}
     </nav>
