@@ -177,7 +177,7 @@ const awards = [
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 function AboutHero() {
   return (
-    <section className="relative min-h-[70vh] flex items-center overflow-hidden">
+    <section className="relative flex-1 min-h-[50vh] flex items-center overflow-hidden w-full">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1800&q=85')", animation: "kenBurns 8s ease-out forwards" }}
@@ -663,8 +663,10 @@ export default function AboutPage() {
       `}</style>
 
       <Navbar />
-      <AboutHero />
-      <StatsBar />
+      <div className="flex flex-col min-h-screen">
+        <AboutHero />
+        <StatsBar />
+      </div>
       <OurStory />
       <Timeline />
       <Values />
