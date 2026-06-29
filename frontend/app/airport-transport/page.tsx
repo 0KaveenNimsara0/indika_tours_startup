@@ -25,13 +25,13 @@ export default function AirportTransport() {
         </div>
         <div ref={heroAnim.ref} className={`relative z-10 max-w-4xl mx-auto text-center transition-all duration-1000 ${heroAnim.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <span className="text-teal-200 font-bold tracking-[0.2em] text-sm uppercase mb-4 block">Airport Transfers in Sri Lanka</span>
-          <h1 className="text-white text-5xl md:text-7xl font-bold mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="text-white text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Safe, Comfortable & <span className="text-teal-200">Reliable</span> Airport Pickup
           </h1>
           <p className="text-teal-50 text-lg md:text-xl leading-relaxed opacity-90 max-w-2xl mx-auto mb-10">
             Start your Sri Lanka journey with a hassle-free airport transfer. Whether you're arriving for a relaxing beach holiday or an adventurous road trip, we ensure you reach your destination safely.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href="https://wa.me/94771234567" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white font-semibold px-8 py-4 rounded-full text-base transition-transform hover:scale-105 shadow-lg shadow-coral-500/30" style={{ backgroundColor: CORAL }} onMouseEnter={e => e.currentTarget.style.backgroundColor = CORAL_DARK} onMouseLeave={e => e.currentTarget.style.backgroundColor = CORAL}>
               <Icons.Whatsapp /> WhatsApp Us Now
             </a>
@@ -79,7 +79,7 @@ export default function AirportTransport() {
             <div>
               <h2 className="font-bold text-3xl md:text-4xl text-teal-950 mb-6" style={{ fontFamily: "var(--font-display)" }}>Popular <span style={{ color: TEAL }}>Destinations</span></h2>
               <p className="text-teal-800/80 mb-8 leading-relaxed">We regularly provide airport transfers to the Southern coast, Hill country, and Cultural triangle. Popular routes include:</p>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {["Bentota", "Galle", "Hikkaduwa", "Mirissa", "Weligama", "Unawatuna", "Tangalle", "Kalutara", "Beruwala", "Ella & Kandy"].map(dest => (
                   <div key={dest} className="flex items-center gap-3">
                     <span className="text-teal-600"><Icons.MapPin /></span>
@@ -89,7 +89,7 @@ export default function AirportTransport() {
               </div>
             </div>
             
-            <div className="bg-white p-10 rounded-3xl shadow-xl border border-teal-100">
+            <div className="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-teal-100">
               <h3 className="font-bold text-2xl text-teal-950 mb-6" style={{ fontFamily: "var(--font-display)" }}>What's <span style={{ color: TEAL }}>Included?</span></h3>
               <ul className="space-y-4">
                 {["Private Vehicle & Professional Driver", "Fuel & Parking Fees", "Expressway Charges (based on route)", "Luggage Assistance", "Air Conditioning", "Free Travel Advice"].map(item => (
@@ -162,7 +162,7 @@ export default function AirportTransport() {
         <div className="max-w-2xl mx-auto">
           <h2 className="font-bold text-4xl text-teal-950 mb-6" style={{ fontFamily: "var(--font-display)" }}>Ready to Book?</h2>
           <p className="text-teal-700/80 mb-10 text-lg">Contact us today for a fast, no-obligation quotation for your airport transfer.</p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href="https://wa.me/94771234567" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white font-semibold px-8 py-4 rounded-full text-base transition-transform hover:scale-105 shadow-lg shadow-coral-500/30" style={{ backgroundColor: CORAL }} onMouseEnter={e => e.currentTarget.style.backgroundColor = CORAL_DARK} onMouseLeave={e => e.currentTarget.style.backgroundColor = CORAL}>
               <Icons.Whatsapp /> WhatsApp Us
             </a>
