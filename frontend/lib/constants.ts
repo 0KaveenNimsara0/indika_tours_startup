@@ -21,7 +21,7 @@ export const experienceTabs = [
     headline: "Step Inside Ancient Civilisations",
     desc: "Sri Lanka's Cultural Triangle holds three UNESCO-listed cities — Sigiriya, Polonnaruwa, and Anuradhapura — each one a layered world of frescoes, moats, and moonstone carvings. Our guides don't just point at ruins; they bring them to life.",
     highlights: ["Private after-hours temple access", "Local artisan workshops", "Traditional cooking with village families", "Kandyan dance performances"],
-    image: "https://images.unsplash.com/photo-1588416936097-41850ab3d86d?w=900&q=80",
+    image: "https://images.unsplash.com/photo-1711797750174-c3750dd9d7c9?w=900&q=80",
     duration: "4–8 days", groupSize: "2–12",
   },
   {
@@ -29,7 +29,7 @@ export const experienceTabs = [
     headline: "Forests, Peaks & Tea Mist",
     desc: "From the cloud forests of Knuckles to the tea-clad ridges around Nuwara Eliya, Sri Lanka's highlands are a slow-travel paradise. We plan hiking routes timed to the morning mist, and pair every trail with a rest house worth writing home about.",
     highlights: ["Dawn hikes on Ella Rock", "Tea factory behind-the-scenes tour", "Knuckles Range camping nights", "Waterfall canyoning in Kitulgala"],
-    image: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=900&q=80",
+    image: "https://images.unsplash.com/photo-1578517929167-db9ed31cd5c6?w=900&q=80",
     duration: "3–6 days", groupSize: "2–8",
   },
   {
@@ -37,7 +37,7 @@ export const experienceTabs = [
     headline: "The Indian Ocean On Your Doorstep",
     desc: "150km of undisturbed southern coastline, blue whale migration routes, and fishing villages untouched by package tourism. We know which reef to snorkel, which beach shack serves the best cuttlefish curry, and exactly when to be at Mirissa for the whale watch.",
     highlights: ["Blue whale & dolphin watching trips", "Snorkel Pigeon Island reef", "Sunset surf lessons in Weligama", "Private seafood dinner on Unawatuna beach"],
-    image: "https://images.unsplash.com/photo-1586861203927-800a5acdce4d?w=900&q=80",
+    image: "https://images.unsplash.com/photo-1739705120861-6669d3f15203?w=900&q=80",
     duration: "3–7 days", groupSize: "2–10",
   },
   {
@@ -45,7 +45,7 @@ export const experienceTabs = [
     headline: "Push Past the Comfortable",
     desc: "White-water rafting on the Kelani, free-diving off the Point Pedro reef, mountain biking the hill country roads, hot-air ballooning over Dambulla at sunrise — Sri Lanka is compact enough to fit extraordinary variety into a single trip.",
     highlights: ["White-water rafting Kitulgala rapids", "Hot-air balloon over Dambulla", "Mountain bike the Kandy-Knuckles trail", "Free-diving lessons off Jaffna"],
-    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80",
+    image: "https://images.unsplash.com/photo-1739121890082-6514c0a84cd0?w=900&q=80",
     duration: "2–5 days", groupSize: "2–6",
   },
 ];
@@ -54,33 +54,33 @@ export const packages = [
   {
     name: "Pearl of the South", days: 7, price: 1290,
     badge: "Most Popular", badgeColor: "#E76F51",
-    image: "https://images.unsplash.com/photo-1586861203927-800a5acdce4d?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1613693692851-204a395d0ec7?w=900&q=80",
     desc: "The southern coast in full — from Galle Fort to whale-watching at Mirissa, surf at Weligama, and a twilight boat ride through Koggala's mangroves.",
     includes: ["Boutique hotel (7 nights)", "Private AC vehicle & driver", "All breakfasts + 3 dinners", "Whale-watching boat trip", "English-speaking guide"],
   },
   {
     name: "Cultural Triangle Expedition", days: 10, price: 1750,
     badge: "Bestseller", badgeColor: "#0D6E6E",
-    image: "https://images.unsplash.com/photo-1588416936097-41850ab3d86d?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1659244352464-75e539618056?w=900&q=80",
     desc: "Sigiriya, Polonnaruwa, Anuradhapura and Dambulla cave temples — UNESCO wonders with our expert historian guide who's spent 20 years on these sites.",
     includes: ["Heritage hotels (10 nights)", "Private vehicle & driver", "All breakfasts", "Expert historian guide", "Entry to all sites"],
   },
   {
     name: "Island Grand Tour", days: 14, price: 2490,
     badge: "Premium", badgeColor: "#7C3AED",
-    image: "https://images.unsplash.com/photo-1609668009952-c89a01f62cd5?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1665849050332-8d5d7e59afb6?w=900&q=80",
     desc: "The complete Sri Lanka: coast to highlands to ancient cities. Arrive a tourist, leave feeling like you actually know the island.",
     includes: ["14 nights curated accommodation", "Private vehicle & driver", "All breakfasts + 5 dinners", "Dedicated guide throughout", "All entrance fees", "Airport transfers"],
   },
 ];
 
 export const galleryImages = [
-  { src: "https://images.unsplash.com/photo-1588416936097-41850ab3d86d?w=600&q=80", caption: "Sigiriya at dawn" },
-  { src: "https://images.unsplash.com/photo-1586861203927-800a5acdce4d?w=600&q=80", caption: "Mirissa coast" },
-  { src: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=600&q=80", caption: "Ella nine arches" },
-  { src: "https://images.unsplash.com/photo-1624813577713-6a1396218f64?w=600&q=80", caption: "Galle Fort walls" },
-  { src: "https://images.unsplash.com/photo-1611689342806-0863700ce1e4?w=600&q=80", caption: "Yala leopard" },
-  { src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80", caption: "Kitulgala rapids" },
+  { src: "https://images.pexels.com/photos/35606851/pexels-photo-35606851.jpeg", caption: "Sigiriya at dawn" },
+  { src: "https://images.pexels.com/photos/35637892/pexels-photo-35637892.jpeg?", caption: "Mirissa coast" },
+  { src: "https://images.pexels.com/photos/26620075/pexels-photo-26620075.jpeg", caption: "Ella nine arches" },
+  { src: "https://images.pexels.com/photos/38143956/pexels-photo-38143956.jpeg", caption: "Galle Fort walls" },
+  { src: "https://images.pexels.com/photos/34135547/pexels-photo-34135547.jpeg", caption: "Yala leopard" },
+  { src: "https://images.pexels.com/photos/37097420/pexels-photo-37097420.jpeg", caption: "Kitulgala rapids" },
 ];
 
 export const testimonials = [
