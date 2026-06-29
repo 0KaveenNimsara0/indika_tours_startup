@@ -18,17 +18,17 @@ export default function AirportTransport() {
       <Navbar />
       
       {/* 1. Hero Section */}
-      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden min-h-[60vh] flex items-center">
+      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden min-h-screen flex items-center">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop" alt="Airport Transfer" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-900/70 to-teal-950/50" />
         </div>
         <div ref={heroAnim.ref} className={`relative z-10 max-w-4xl mx-auto text-center transition-all duration-1000 ${heroAnim.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <span className="text-teal-200 font-bold tracking-[0.2em] text-sm uppercase mb-4 block">Airport Transfers in Sri Lanka</span>
-          <h1 className="text-white text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Safe, Comfortable & <span className="text-teal-200">Reliable</span> Airport Pickup
           </h1>
-          <p className="text-teal-50 text-lg md:text-xl leading-relaxed opacity-90 max-w-2xl mx-auto mb-10">
+          <p className="text-teal-50 text-lg md:text-xl leading-relaxed opacity-90 max-w-3xl mx-auto mb-10">
             Start your Sri Lanka journey with a hassle-free airport transfer. Whether you're arriving for a relaxing beach holiday or an adventurous road trip, we ensure you reach your destination safely.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
@@ -53,7 +53,7 @@ export default function AirportTransport() {
             <p className="text-teal-700/80 max-w-2xl mx-auto mt-4 text-lg">We provide 24/7 private transfers from Bandaranaike International Airport (CMB) to any destination across Sri Lanka.</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             {[
               { title: "Private & Comfortable", desc: "Enjoy a clean, air-conditioned private vehicle exclusively for you.", icon: <Icons.Users /> },
               { title: "24/7 Airport Pickup", desc: "No matter what time your flight arrives, we're ready to welcome you.", icon: <Icons.Clock /> },
@@ -75,7 +75,7 @@ export default function AirportTransport() {
       {/* 3. Destinations & Included */}
       <section className="py-24 px-6" style={{ backgroundColor: SAND }}>
         <div className="max-w-7xl mx-auto">
-          <div ref={destAnim.ref} className={`grid grid-cols-1 lg:grid-cols-2 gap-16 transition-all duration-700 ${destAnim.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div ref={destAnim.ref} className={`grid grid-cols-1 xl:grid-cols-2 gap-16 lg:gap-24 transition-all duration-700 ${destAnim.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <div>
               <h2 className="font-bold text-3xl md:text-4xl text-teal-950 mb-6" style={{ fontFamily: "var(--font-display)" }}>Popular <span style={{ color: TEAL }}>Destinations</span></h2>
               <p className="text-teal-800/80 mb-8 leading-relaxed">We regularly provide airport transfers to the Southern coast, Hill country, and Cultural triangle. Popular routes include:</p>
@@ -113,8 +113,8 @@ export default function AirportTransport() {
             </h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-            <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-teal-100 z-0"></div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 relative">
+            <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-teal-100 z-0"></div>
             {[
               { step: "01", title: "Send Details", desc: "Share your flight number, date, time, and destination." },
               { step: "02", title: "Get Quote", desc: "Receive a fast, no-obligation quotation from us." },
@@ -133,7 +133,7 @@ export default function AirportTransport() {
 
       {/* 5. FAQs */}
       <section className="py-24 px-6" style={{ backgroundColor: TEAL }}>
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div ref={faqAnim.ref} className={`text-center mb-16 transition-all duration-700 ${faqAnim.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <h2 className="font-bold text-3xl md:text-5xl text-white mt-2" style={{ fontFamily: "var(--font-display)" }}>
               Frequently Asked Questions
