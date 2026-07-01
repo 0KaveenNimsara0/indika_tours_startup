@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Icons, TEAL, CORAL, CORAL_DARK } from "../icons";
 import { packages } from "@/lib/constants";
 import { useInView } from "@/lib/utils";
+import Link from "next/link";
 
 export default function Packages() {
   const [expanded, setExpanded] = useState<number | null>(null);
@@ -55,9 +56,9 @@ export default function Packages() {
                   <button className="text-teal-600 text-sm font-semibold hover:text-teal-800 transition-colors">
                     {expanded === i ? "▲ Less details" : "▼ See what's included"}
                   </button>
-                  <a href="#contact" className="text-white font-semibold px-4 py-2 rounded-full text-xs transition-all hover:scale-105" style={{ backgroundColor: CORAL }} onClick={e => e.stopPropagation()} onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)} onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+                  <Link href="/contact" className="text-white font-semibold px-4 py-2 rounded-full text-xs transition-all hover:scale-105" style={{ backgroundColor: CORAL }} onClick={e => e.stopPropagation()} onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)} onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
                     Book Now →
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

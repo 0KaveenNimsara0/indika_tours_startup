@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="bg-teal-950 text-teal-400 py-16 px-6">
@@ -9,16 +11,57 @@ export default function Footer() {
               <span className="text-white font-bold text-xl" style={{ fontFamily: "'Playfair Display', serif" }}>Indika Tours</span>
             </div>
             <p className="text-teal-400/60 text-sm leading-relaxed max-w-xs mb-6">Sri Lanka&apos;s most trusted boutique travel partner since 2006. We go beyond itineraries to craft experiences that stay with you.</p>
-            <div className="flex gap-4">{["Facebook", "Instagram", "WhatsApp", "TripAdvisor"].map(s => <a key={s} href="#" className="text-teal-500/60 hover:text-teal-300 text-xs transition-colors">{s}</a>)}</div>
+            <div className="flex gap-4">
+              {Object.entries({
+                Facebook: "https://facebook.com",
+                Instagram: "https://instagram.com",
+                WhatsApp: "https://wa.me/94771234567",
+                TripAdvisor: "https://tripadvisor.com"
+              }).map(([name, url]) => (
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="text-teal-500/60 hover:text-teal-300 text-xs transition-colors">{name}</a>
+              ))}
+            </div>
           </div>
           {[
-            { title: "Explore", links: ["All Destinations", "Day Trips", "Multi-Day Tours", "Private Tours", "Honeymoon Packages"] },
-            { title: "Company", links: ["About Us", "Our Guides", "Testimonials", "Blog", "Careers"] },
-            { title: "Legal", links: ["Privacy Policy", "Terms of Service", "Cookie Policy", "Cancellation Policy"] },
+            { 
+              title: "Explore", 
+              links: [
+                { name: "All Destinations", href: "/destinations" },
+                { name: "Day Trips", href: "/#packages" },
+                { name: "Multi-Day Tours", href: "/#packages" },
+                { name: "Private Tours", href: "/tours" },
+                { name: "Honeymoon Packages", href: "/#packages" }
+              ] 
+            },
+            { 
+              title: "Company", 
+              links: [
+                { name: "About Us", href: "/about" },
+                { name: "Our Guides", href: "/about" },
+                { name: "Testimonials", href: "/#testimonials" },
+                { name: "Blog", href: "/contact" },
+                { name: "Careers", href: "/contact" }
+              ] 
+            },
+            { 
+              title: "Legal", 
+              links: [
+                { name: "Privacy Policy", href: "/contact" },
+                { name: "Terms of Service", href: "/contact" },
+                { name: "Cookie Policy", href: "/contact" },
+                { name: "Cancellation Policy", href: "/contact" }
+              ] 
+            },
           ].map(col => (
             <div key={col.title}>
               <p className="text-white font-semibold text-sm mb-4">{col.title}</p>
-              <ul className="space-y-2.5">{col.links.map(l => <li key={l}><a href="#" className="text-teal-400/60 hover:text-white text-sm transition-colors">{l}</a></li>)}</ul>
+              <ul className="space-y-2.5">
+                {col.links.map(l => (
+                  <li key={l.name}>
+                    <Link href={l.href} className="text-teal-400/60 hover:text-white text-sm transition-colors">{l.name}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

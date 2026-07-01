@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CORAL, CORAL_DARK, TEAL, SAND } from "@/components/icons";
+import Link from "next/link";
 
 // ─── Utility: useInView ───────────────────────────────────────────────────────
 function useInView(threshold = 0.12) {
@@ -198,7 +199,7 @@ function AboutHero() {
           <p className="text-teal-100/75 text-lg md:text-xl leading-relaxed mb-10 max-w-lg">
             Eighteen years. Twelve guides. One thousand two hundred journeys. And a belief that the best way to see Sri Lanka is with someone who was born here.
           </p>
-          <a
+          <Link
             href="#story"
             className="inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-full text-sm transition-all hover:scale-105 hover:gap-3"
             style={{ backgroundColor: CORAL }}
@@ -206,7 +207,7 @@ function AboutHero() {
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}
           >
             Read Our Story <ArrowIcon />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -627,7 +628,7 @@ function AboutCTA() {
           No obligation, no hard sell. Send us a message about where you want to go and we&apos;ll put together a draft itinerary — on us.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <a
+          <Link
             href="/contact"
             className="inline-flex items-center justify-center gap-2 text-white font-bold px-10 py-4 rounded-full text-sm transition-all hover:scale-105 hover:shadow-xl"
             style={{ backgroundColor: CORAL }}
@@ -635,13 +636,13 @@ function AboutCTA() {
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}
           >
             Plan My Journey <ArrowIcon />
-          </a>
-          <a
+          </Link>
+          <Link
             href="/destinations"
             className="inline-flex items-center justify-center gap-2 font-bold px-10 py-4 rounded-full text-sm border-2 border-white/30 text-white hover:bg-white/10 transition-all"
           >
             See Destinations
-          </a>
+          </Link>
         </div>
       </div>
     </section>

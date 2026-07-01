@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Icons, CORAL, CORAL_DARK } from "../icons";
 import { heroSlides } from "@/lib/constants";
+import Link from "next/link";
 
 export default function Hero() {
   const [current, setCurrent] = useState(0);
@@ -44,12 +45,12 @@ export default function Hero() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href="#destinations" className="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full text-sm transition-all duration-200 hover:gap-4 hover:scale-105" style={{ backgroundColor: CORAL }} onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)} onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+            <Link href="#destinations" className="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full text-sm transition-all duration-200 hover:gap-4 hover:scale-105" style={{ backgroundColor: CORAL }} onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)} onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
               Explore Destinations <Icons.Arrow />
-            </a>
-            <a href="#packages" className="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full text-sm border border-white/30 hover:bg-white/10 transition-all duration-200 backdrop-blur-sm">
+            </Link>
+            <Link href="#packages" className="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full text-sm border border-white/30 hover:bg-white/10 transition-all duration-200 backdrop-blur-sm">
               <Icons.Play /> View Packages
-            </a>
+            </Link>
           </div>
         </div>
 

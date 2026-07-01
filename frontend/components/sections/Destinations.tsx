@@ -3,6 +3,7 @@
 import { Icons, TEAL } from "../icons";
 import { destinationCards } from "@/lib/constants";
 import { useInView } from "@/lib/utils";
+import Link from "next/link";
 
 export default function Destinations() {
   const { ref, inView } = useInView();
@@ -17,9 +18,9 @@ export default function Destinations() {
             </h2>
             <p className="text-teal-700/60 mt-3 max-w-md">Each destination personally scouted by our team. We only offer places we know intimately.</p>
           </div>
-          <a href="#" className="text-teal-600 hover:text-teal-800 font-semibold text-sm flex items-center gap-1.5 transition-colors group">
+          <Link href="/destinations" className="text-teal-600 hover:text-teal-800 font-semibold text-sm flex items-center gap-1.5 transition-colors group">
             View all <span className="group-hover:translate-x-1 transition-transform inline-block"><Icons.Arrow /></span>
-          </a>
+          </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {destinationCards.map((dest, i) => (

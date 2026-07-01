@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Icons, TEAL, SAND, CORAL, CORAL_DARK } from "../icons";
 import { experienceTabs } from "@/lib/constants";
 import { useInView } from "@/lib/utils";
+import Link from "next/link";
 
 export default function ExperienceTabs() {
   const [active, setActive] = useState(0);
@@ -54,9 +55,9 @@ export default function ExperienceTabs() {
               <div className="w-px bg-teal-100" />
               <div><span className="font-semibold text-teal-950 block">{exp.groupSize}</span><span className="text-teal-600/70">Group Size</span></div>
             </div>
-            <a href="#contact" className="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full text-sm hover:scale-105 transition-transform" style={{ backgroundColor: CORAL }} onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)} onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+            <Link href="/contact" className="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full text-sm hover:scale-105 transition-transform" style={{ backgroundColor: CORAL }} onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)} onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
               Plan This Experience <Icons.Arrow />
-            </a>
+            </Link>
           </div>
           <div className="relative">
             <img src={exp.image} alt={exp.headline} className="rounded-2xl object-cover w-full h-80 md:h-[460px] shadow-xl" />

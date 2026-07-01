@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-
+import Link from "next/link";
 
 const Icons = {
   Menu: () => <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/></svg>,
@@ -33,21 +33,21 @@ export default function Navbar() {
         </div>
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map(item => (
-            <a key={item.name} href={item.href} className="text-teal-100/75 hover:text-white text-sm font-medium transition-colors duration-200 hover:underline underline-offset-4">{item.name}</a>
+            <Link key={item.name} href={item.href} className="text-teal-100/75 hover:text-white text-sm font-medium transition-colors duration-200 hover:underline underline-offset-4">{item.name}</Link>
           ))}
         </div>
         <div className="hidden md:flex items-center gap-3">
           <a href="tel:+94771234567" className="text-teal-200 text-sm font-medium hover:text-white transition-colors">+94 77 123 4567</a>
-          <a href="#contact" className="text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:scale-105" style={{ backgroundColor: "#E76F51" }} onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#CF5F43")} onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#E76F51")}>Plan My Trip</a>
+          <Link href="/contact" className="text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:scale-105" style={{ backgroundColor: "#E76F51" }} onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#CF5F43")} onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#E76F51")}>Plan My Trip</Link>
         </div>
         <button className="md:hidden text-white" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <Icons.Close /> : <Icons.Menu />}</button>
       </div>
       {menuOpen && (
         <div className="md:hidden bg-teal-950/98 backdrop-blur px-6 pb-8 pt-4 space-y-4">
           {navLinks.map(item => (
-            <a key={item.name} href={item.href} onClick={() => setMenuOpen(false)} className="block text-teal-100/80 hover:text-white text-base py-2.5 border-b border-teal-800/40 font-medium">{item.name}</a>
+            <Link key={item.name} href={item.href} onClick={() => setMenuOpen(false)} className="block text-teal-100/80 hover:text-white text-base py-2.5 border-b border-teal-800/40 font-medium">{item.name}</Link>
           ))}
-          <a href="#contact" onClick={() => setMenuOpen(false)} className="inline-block mt-3 text-white font-semibold px-6 py-3 rounded-full" style={{ backgroundColor: "#E76F51" }}>Plan My Trip</a>
+          <Link href="/contact" onClick={() => setMenuOpen(false)} className="inline-block mt-3 text-white font-semibold px-6 py-3 rounded-full" style={{ backgroundColor: "#E76F51" }}>Plan My Trip</Link>
         </div>
       )}
     </nav>

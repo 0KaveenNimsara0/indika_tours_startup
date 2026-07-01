@@ -3,6 +3,7 @@
 import { Icons, TEAL } from "../icons";
 import { howItWorks } from "@/lib/constants";
 import { useInView } from "@/lib/utils";
+import Link from "next/link";
 
 export default function HowItWorks() {
   const { ref, inView } = useInView(0.1);
@@ -29,9 +30,9 @@ export default function HowItWorks() {
           ))}
         </div>
         <div className="text-center mt-14">
-          <a href="#contact" className="inline-flex items-center gap-2 text-white font-bold px-10 py-4 rounded-full text-sm transition-all hover:scale-105 hover:shadow-xl" style={{ backgroundColor: TEAL }}>
+          <Link href="/contact" className="inline-flex items-center gap-2 text-white font-bold px-10 py-4 rounded-full text-sm transition-all hover:scale-105 hover:shadow-xl" style={{ backgroundColor: TEAL }}>
             Start Planning Now <Icons.Arrow />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
