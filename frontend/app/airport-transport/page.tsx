@@ -1,8 +1,6 @@
 "use client";
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
+
 import { Icons, TEAL, SAND, CORAL, CORAL_DARK } from "@/components/icons";
 import { useInView } from "@/lib/utils";
 
@@ -15,7 +13,7 @@ export default function AirportTransport() {
 
   return (
     <main className="min-h-screen">
-      <Navbar />
+
       
       {/* 1. Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden min-h-screen flex items-center">
@@ -173,8 +171,7 @@ export default function AirportTransport() {
         </div>
       </section>
 
-      <Footer />
-      <WhatsAppFloat />
+
     </main>
   );
 }

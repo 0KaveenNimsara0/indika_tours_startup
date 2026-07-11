@@ -1,8 +1,6 @@
 "use client";
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
+
 
 import Hero from "@/components/sections/Hero";
 import BookingBar from "@/components/sections/BookingBar";
@@ -20,7 +18,7 @@ import NewsletterBanner from "@/components/sections/NewsletterBanner";
 export default function Home() {
   return (
     <main className="min-h-screen">
-      <Navbar />
+
       <Hero />
       <BookingBar />
       <StatsSection />
@@ -32,8 +30,7 @@ export default function Home() {
       <WhyUs />
       <Testimonials />
       <NewsletterBanner />
-      <Footer />
-      <WhatsAppFloat />
+
     </main>
   );
 }

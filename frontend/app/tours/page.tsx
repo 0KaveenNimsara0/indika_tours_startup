@@ -2,8 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
 import { CORAL, CORAL_DARK, TEAL, SAND } from "@/components/icons";
 
 // ─── useInView ────────────────────────────────────────────────────────────────
@@ -487,7 +486,7 @@ export default function PackagesPage() {
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
       `}</style>
 
-      <Navbar />
+
       <Hero />
       <FilterTabs active={activeFilter} setActive={setActiveFilter} />
 
@@ -512,7 +511,7 @@ export default function PackagesPage() {
       </section>
 
       <CustomTourCTA />
-      <Footer />
+
     </main>
   );
 }

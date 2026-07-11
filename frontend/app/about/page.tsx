@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
 import { CORAL, CORAL_DARK, TEAL, SAND } from "@/components/icons";
 import Link from "next/link";
 
@@ -663,7 +662,7 @@ export default function AboutPage() {
         }
       `}</style>
 
-      <Navbar />
+
       <div className="flex flex-col min-h-screen">
         <AboutHero />
         <StatsBar />
@@ -676,7 +675,7 @@ export default function AboutPage() {
       <Awards />
       <Sustainability />
       <AboutCTA />
-      <Footer />
+
     </main>
   );
 }

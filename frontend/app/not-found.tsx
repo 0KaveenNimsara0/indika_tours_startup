@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
 import { CORAL, CORAL_DARK, TEAL, SAND } from "@/components/icons";
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
@@ -198,7 +197,7 @@ export default function NotFound() {
         }
       `}</style>
 
-      <Navbar />
+
 
       {/* ── Hero 404 section ── */}
       <section
@@ -396,7 +395,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <Footer />
+
     </main>
   );
 }

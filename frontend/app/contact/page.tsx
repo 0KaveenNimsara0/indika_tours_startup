@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
 import { CORAL, CORAL_DARK, TEAL, SAND } from "@/components/icons";
 
 // ─── Utility: useInView ───────────────────────────────────────────────────────
@@ -819,14 +818,14 @@ export default function ContactPage() {
         }
       `}</style>
 
-      <Navbar />
+
       <ContactHero />
       <ContactCards />
       <ContactForm />
       <MapSection />
       <FAQ />
       <BottomCTA />
-      <Footer />
+
     </main>
   );
 }
