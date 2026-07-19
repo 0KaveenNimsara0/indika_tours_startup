@@ -295,251 +295,14 @@ const destinations = [
   },
 ];
 
-// ─── Hero ─────────────────────────────────────────────────────────────────────
-function Hero() {
-  return (
-    <section className="relative pt-32 pb-24 px-6 overflow-hidden" style={{ backgroundColor: TEAL }}>
-      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-10 bg-teal-300" />
-      <div className="absolute -bottom-12 -left-12 w-64 h-64 rounded-full opacity-10 bg-teal-200" />
-      <div className="relative z-10 max-w-4xl mx-auto text-center" style={{ animation: "slideUp 0.7s ease forwards" }}>
-        <span className="inline-block text-teal-300 text-xs font-bold tracking-[0.2em] uppercase mb-5 border border-teal-400/30 px-4 py-1.5 rounded-full bg-teal-800/40">
-          12 Destinations Across Sri Lanka
-        </span>
-        <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-          Where Do You Want <span className="text-teal-300">to Go?</span>
-        </h1>
-        <p className="text-teal-100/75 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-          Every destination below has been personally scouted by our team. We only offer places we know intimately — and can take you to confidently.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-// ─── Filter Bar ───────────────────────────────────────────────────────────────
-function FilterBar({
-  active, setActive, search, setSearch
-}: {
-  active: string; setActive: (c: string) => void;
-  search: string; setSearch: (s: string) => void;
-}) {
-  return (
-    <div className="sticky top-[56px] z-30 bg-white border-b border-teal-100 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row gap-4 items-center">
-        {/* Search */}
-        <div className="relative w-full sm:w-64">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-teal-400"><SearchIcon /></span>
-          <input
-            type="text"
-            placeholder="Search destinations..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-teal-100 focus:border-teal-400 outline-none text-sm text-teal-900 transition-colors"
-          />
-        </div>
-        {/* Category pills */}
-        <div className="flex gap-2 overflow-x-auto pb-0.5 flex-1">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setActive(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
-                active === cat
-                  ? "text-white scale-105 shadow-md"
-                  : "text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200"
-              }`}
-              style={active === cat ? { backgroundColor: TEAL } : {}}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Destination Card ─────────────────────────────────────────────────────────
-function DestCard({ dest, idx, inView }: { dest: typeof destinations[0]; idx: number; inView: boolean }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <div
-      className={`group rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 bg-white flex flex-col ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-      style={{ transitionDelay: `${(idx % 6) * 70}ms` }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Image */}
-      <div className="relative h-56 overflow-hidden">
-        <img src={dest.image} alt={dest.name} className={`w-full h-full object-cover transition-transform duration-700 ${hovered ? "scale-110" : "scale-100"}`} />
-        <div className="absolute inset-0 bg-gradient-to-t from-teal-950/85 via-teal-950/10 to-transparent" />
-        {/* Badge */}
-        <span className="absolute top-3 left-3 text-white text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: dest.badgeColor }}>
-          {dest.badge}
-        </span>
-        {/* Rating */}
-        <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/40 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-full">
-          <span className="text-yellow-400"><StarIcon /></span> {dest.rating}
-        </div>
-        {/* Price overlay */}
-        <div className="absolute bottom-3 right-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-3 py-1.5">
-          <span className="text-white font-bold text-sm">from ${dest.price}</span>
-          <span className="text-teal-200/70 text-xs">/person</span>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-start justify-between gap-2 mb-2">
-          <div>
-            <p className="text-teal-500 text-xs font-semibold flex items-center gap-1"><span className="text-teal-400"><MapPinIcon /></span>{dest.region}</p>
-            <h3 className="text-teal-950 font-bold text-lg leading-snug mt-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>{dest.name}</h3>
-          </div>
-        </div>
-
-        <p className="text-teal-700/65 text-sm leading-relaxed mb-4 flex-1">{dest.shortDesc}</p>
-
-        {/* Meta row */}
-        <div className="flex gap-4 text-xs text-teal-600/70 mb-4 border-t border-teal-50 pt-3">
-          <span className="flex items-center gap-1"><ClockIcon />{dest.duration}</span>
-          <span className="flex items-center gap-1"><UsersIcon />{dest.groupSize}</span>
-          <span className="font-medium text-teal-600">{dest.difficulty}</span>
-        </div>
-
-        {/* Tags */}
-        <div className="flex gap-1.5 flex-wrap mb-4">
-          {dest.tags.map(tag => (
-            <span key={tag} className="text-teal-700 text-[10px] font-bold bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-full">{tag}</span>
-          ))}
-        </div>
-
-        <Link
-          href="/contact"
-          className="w-full flex items-center justify-center gap-2 text-white font-semibold py-3 rounded-xl text-sm transition-all hover:gap-3"
-          style={{ backgroundColor: CORAL }}
-          onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
-          onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}
-        >
-          Plan This Trip <ArrowIcon />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-// ─── Featured Destination (large card) ───────────────────────────────────────
-function FeaturedCard({ dest, reverse }: { dest: typeof destinations[0]; reverse?: boolean }) {
-  const { ref, inView } = useInView();
-  return (
-    <div
-      ref={ref}
-      className={`grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-xl transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-    >
-      {/* Image */}
-      <div className={`relative h-72 lg:h-auto overflow-hidden ${reverse ? "lg:order-2" : ""}`}>
-        <img src={dest.heroImage} alt={dest.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-        <div className="absolute inset-0 bg-gradient-to-t from-teal-950/60 to-transparent" />
-        <span className="absolute top-5 left-5 text-white text-xs font-bold px-3 py-1.5 rounded-full" style={{ backgroundColor: dest.badgeColor }}>{dest.badge}</span>
-        <div className="absolute bottom-5 left-5 flex items-center gap-2">
-          <div className="flex gap-0.5 text-yellow-400">{[1,2,3,4,5].map(s => <StarIcon key={s} />)}</div>
-          <span className="text-white text-xs font-semibold">{dest.rating} ({dest.reviews} reviews)</span>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className={`bg-white p-8 md:p-10 flex flex-col justify-center ${reverse ? "lg:order-1" : ""}`}>
-        <p className="text-teal-500 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-          <MapPinIcon />{dest.region} · {dest.province} Province
-        </p>
-        <h3 className="font-bold text-3xl text-teal-950 mb-3 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-          {dest.name}
-        </h3>
-        <p className="text-teal-700/70 leading-relaxed mb-6">{dest.shortDesc}</p>
-
-        <ul className="space-y-2 mb-6">
-          {dest.highlights.map(h => (
-            <li key={h} className="flex items-start gap-2.5 text-sm text-teal-800">
-              <span className="mt-0.5 w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center text-teal-600" style={{ backgroundColor: "#CDEDF0" }}>
-                <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>
-              </span>
-              {h}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex gap-5 text-sm text-teal-600/70 mb-6 p-4 bg-teal-50 rounded-xl border border-teal-100">
-          <div><span className="font-bold text-teal-950 block">{dest.duration}</span><span className="text-xs">Duration</span></div>
-          <div className="w-px bg-teal-200" />
-          <div><span className="font-bold text-teal-950 block">{dest.groupSize}</span><span className="text-xs">Group Size</span></div>
-          <div className="w-px bg-teal-200" />
-          <div><span className="font-bold text-teal-950 block">{dest.bestTime}</span><span className="text-xs">Best Time</span></div>
-          <div className="w-px bg-teal-200" />
-          <div><span className="font-bold text-teal-950 block">from ${dest.price}</span><span className="text-xs">Per Person</span></div>
-        </div>
-
-        <div className="flex gap-3">
-          <Link href="/contact" className="flex-1 flex items-center justify-center gap-2 text-white font-bold py-3.5 rounded-xl text-sm transition-all hover:gap-3 hover:scale-[1.02]"
-            style={{ backgroundColor: CORAL }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
-            Plan This Trip <ArrowIcon />
-          </Link>
-          <Link href="/packages" className="px-5 flex items-center justify-center border-2 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02]"
-            style={{ borderColor: TEAL, color: TEAL }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = TEAL; e.currentTarget.style.color = "white"; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = TEAL; }}>
-            View Packages
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Grid section ─────────────────────────────────────────────────────────────
-function DestinationGrid({ filtered }: { filtered: typeof destinations }) {
-  const { ref, inView } = useInView(0.05);
-  return (
-    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {filtered.map((dest, i) => (
-        <DestCard key={dest.id} dest={dest} idx={i} inView={inView} />
-      ))}
-    </div>
-  );
-}
-
-// ─── CTA Banner ───────────────────────────────────────────────────────────────
-function CTABanner() {
-  const { ref, inView } = useInView();
-  return (
-    <section className="py-20 px-6" style={{ backgroundColor: TEAL }}>
-      <div ref={ref} className={`max-w-3xl mx-auto text-center transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-        <h2 className="font-bold text-3xl md:text-4xl text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-          Can&apos;t Decide? <span className="text-teal-300">We Can Help.</span>
-        </h2>
-        <p className="text-teal-200/70 mb-8 max-w-xl mx-auto">
-          Tell us how long you have, what kind of traveller you are, and your budget. We&apos;ll build a route that covers the best of the island in the time you have.
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Link href="/contact" className="inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-full text-sm transition-all hover:scale-105 hover:shadow-xl"
-            style={{ backgroundColor: CORAL }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
-            Build My Itinerary <ArrowIcon />
-          </Link>
-          <Link href="/packages" className="inline-flex items-center gap-2 font-bold px-8 py-4 rounded-full text-sm border-2 border-white/30 text-white hover:bg-white/10 transition-all">
-            Browse Packages
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Page ─────────────────────────────────────────────────────────────────────
+// ─── Main Page Component ──────────────────────────────────────────────────────
 export default function DestinationsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
+
+  const { ref: gridRef, inView: gridInView } = useInView(0.05);
+  const { ref: ctaRef, inView: ctaInView } = useInView();
+  const { ref: featuredRef, inView: featuredInView } = useInView();
 
   const featured = destinations.filter(d => d.featured);
   const filtered = destinations.filter(d => {
@@ -549,20 +312,64 @@ export default function DestinationsPage() {
   });
 
   return (
-    <main className="min-h-screen" style={{ fontFamily: "'Inter', ui-sans-serif, system-ui" }}>
+    <main className="min-h-screen">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
         @keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
         * { scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
       `}</style>
 
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-24 px-6 overflow-hidden" style={{ backgroundColor: TEAL }}>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-10 bg-teal-300" />
+        <div className="absolute -bottom-12 -left-12 w-64 h-64 rounded-full opacity-10 bg-teal-200" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center" style={{ animation: "slideUp 0.7s ease forwards" }}>
+          <span className="inline-block text-teal-300 text-xs font-bold tracking-[0.2em] uppercase mb-5 border border-teal-400/30 px-4 py-1.5 rounded-full bg-teal-800/40">
+            12 Destinations Across Sri Lanka
+          </span>
+          <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Where Do You Want <span className="text-teal-300">to Go?</span>
+          </h1>
+          <p className="text-teal-100/75 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+            Every destination below has been personally scouted by our team. We only offer places we know intimately — and can take you to confidently.
+          </p>
+        </div>
+      </section>
 
-      <Hero />
-      <FilterBar active={activeCategory} setActive={setActiveCategory} search={search} setSearch={setSearch} />
+      {/* Filter Bar */}
+      <div className="sticky top-[56px] z-30 bg-white border-b border-teal-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row gap-4 items-center">
+          <div className="relative w-full sm:w-64">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-teal-400"><SearchIcon /></span>
+            <input
+              type="text"
+              placeholder="Search destinations..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-teal-100 focus:border-teal-400 outline-none text-sm text-teal-900 transition-colors"
+            />
+          </div>
+          <div className="flex gap-2 overflow-x-auto pb-0.5 flex-1">
+            {categories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
+                  activeCategory === cat
+                    ? "text-white scale-105 shadow-md"
+                    : "text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200"
+                }`}
+                style={activeCategory === cat ? { backgroundColor: TEAL } : {}}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <div className="bg-white">
-        {/* Featured (only when no filter / search active) */}
+        {/* Featured Destinations */}
         {activeCategory === "All" && search === "" && (
           <section className="py-20 px-6">
             <div className="max-w-7xl mx-auto">
@@ -572,14 +379,68 @@ export default function DestinationsPage() {
                   Top <span style={{ color: TEAL }}>Destinations</span>
                 </h2>
               </div>
-              <div className="space-y-10">
-                {featured.map((dest, i) => <FeaturedCard key={dest.id} dest={dest} reverse={i % 2 !== 0} />)}
+              <div className="space-y-10" ref={featuredRef}>
+                {featured.map((dest, i) => (
+                  <div key={dest.id} className={`grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-xl transition-all duration-700 ${featuredInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+                    <div className={`relative h-72 lg:h-auto overflow-hidden ${i % 2 !== 0 ? "lg:order-2" : ""}`}>
+                      <img src={dest.heroImage} alt={dest.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-teal-950/60 to-transparent" />
+                      <span className="absolute top-5 left-5 text-white text-xs font-bold px-3 py-1.5 rounded-full" style={{ backgroundColor: dest.badgeColor }}>{dest.badge}</span>
+                      <div className="absolute bottom-5 left-5 flex items-center gap-2">
+                        <div className="flex gap-0.5 text-yellow-400">{[1,2,3,4,5].map(s => <StarIcon key={s} />)}</div>
+                        <span className="text-white text-xs font-semibold">{dest.rating} ({dest.reviews} reviews)</span>
+                      </div>
+                    </div>
+                    <div className={`bg-white p-8 md:p-10 flex flex-col justify-center ${i % 2 !== 0 ? "lg:order-1" : ""}`}>
+                      <p className="text-teal-500 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <MapPinIcon />{dest.region} · {dest.province} Province
+                      </p>
+                      <h3 className="font-bold text-3xl text-teal-950 mb-3 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        {dest.name}
+                      </h3>
+                      <p className="text-teal-700/70 leading-relaxed mb-6">{dest.shortDesc}</p>
+                      <ul className="space-y-2 mb-6">
+                        {dest.highlights.map(h => (
+                          <li key={h} className="flex items-start gap-2.5 text-sm text-teal-800">
+                            <span className="mt-0.5 w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center text-teal-600" style={{ backgroundColor: "#CDEDF0" }}>
+                              <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex gap-5 text-sm text-teal-600/70 mb-6 p-4 bg-teal-50 rounded-xl border border-teal-100">
+                        <div><span className="font-bold text-teal-950 block">{dest.duration}</span><span className="text-xs">Duration</span></div>
+                        <div className="w-px bg-teal-200" />
+                        <div><span className="font-bold text-teal-950 block">{dest.groupSize}</span><span className="text-xs">Group Size</span></div>
+                        <div className="w-px bg-teal-200" />
+                        <div><span className="font-bold text-teal-950 block">{dest.bestTime}</span><span className="text-xs">Best Time</span></div>
+                        <div className="w-px bg-teal-200" />
+                        <div><span className="font-bold text-teal-950 block">from ${dest.price}</span><span className="text-xs">Per Person</span></div>
+                      </div>
+                      <div className="flex gap-3">
+                        <Link href="/contact" className="flex-1 flex items-center justify-center gap-2 text-white font-bold py-3.5 rounded-xl text-sm transition-all hover:gap-3 hover:scale-[1.02]"
+                          style={{ backgroundColor: CORAL }}
+                          onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
+                          onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+                          Plan This Trip <ArrowIcon />
+                        </Link>
+                        <Link href="/packages" className="px-5 flex items-center justify-center border-2 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02]"
+                          style={{ borderColor: TEAL, color: TEAL }}
+                          onMouseEnter={e => { e.currentTarget.style.backgroundColor = TEAL; e.currentTarget.style.color = "white"; }}
+                          onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = TEAL; }}>
+                          View Packages
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
         )}
 
-        {/* Grid */}
+        {/* Grid Section */}
         <section className="py-16 px-6" style={{ backgroundColor: activeCategory === "All" && search === "" ? SAND : "white" }}>
           <div className="max-w-7xl mx-auto">
             {activeCategory === "All" && search === "" && (
@@ -605,15 +466,79 @@ export default function DestinationsPage() {
             ) : (
               <>
                 <p className="text-teal-600/60 text-sm mb-6">{filtered.length} destination{filtered.length !== 1 ? "s" : ""} found</p>
-                <DestinationGrid filtered={filtered} />
+                <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filtered.map((dest, i) => (
+                    <div key={dest.id} className={`group rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 bg-white flex flex-col ${gridInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`} style={{ transitionDelay: `${(i % 6) * 70}ms` }}>
+                      <div className="relative h-56 overflow-hidden">
+                        <img src={dest.image} alt={dest.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-teal-950/85 via-teal-950/10 to-transparent" />
+                        <span className="absolute top-3 left-3 text-white text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: dest.badgeColor }}>
+                          {dest.badge}
+                        </span>
+                        <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/40 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-full">
+                          <span className="text-yellow-400"><StarIcon /></span> {dest.rating}
+                        </div>
+                        <div className="absolute bottom-3 right-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-3 py-1.5">
+                          <span className="text-white font-bold text-sm">from ${dest.price}</span>
+                          <span className="text-teal-200/70 text-xs">/person</span>
+                        </div>
+                      </div>
+                      <div className="p-5 flex flex-col flex-1">
+                        <div className="flex items-start justify-between gap-2 mb-2">
+                          <div>
+                            <p className="text-teal-500 text-xs font-semibold flex items-center gap-1"><span className="text-teal-400"><MapPinIcon /></span>{dest.region}</p>
+                            <h3 className="text-teal-950 font-bold text-lg leading-snug mt-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>{dest.name}</h3>
+                          </div>
+                        </div>
+                        <p className="text-teal-700/65 text-sm leading-relaxed mb-4 flex-1">{dest.shortDesc}</p>
+                        <div className="flex gap-4 text-xs text-teal-600/70 mb-4 border-t border-teal-50 pt-3">
+                          <span className="flex items-center gap-1"><ClockIcon />{dest.duration}</span>
+                          <span className="flex items-center gap-1"><UsersIcon />{dest.groupSize}</span>
+                          <span className="font-medium text-teal-600">{dest.difficulty}</span>
+                        </div>
+                        <div className="flex gap-1.5 flex-wrap mb-4">
+                          {dest.tags.map(tag => (
+                            <span key={tag} className="text-teal-700 text-[10px] font-bold bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-full">{tag}</span>
+                          ))}
+                        </div>
+                        <Link href="/contact" className="w-full flex items-center justify-center gap-2 text-white font-semibold py-3 rounded-xl text-sm transition-all hover:gap-3"
+                          style={{ backgroundColor: CORAL }}
+                          onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
+                          onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+                          Plan This Trip <ArrowIcon />
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </>
             )}
           </div>
         </section>
       </div>
 
-      <CTABanner />
-
+      {/* CTA Banner */}
+      <section className="py-20 px-6" style={{ backgroundColor: TEAL }}>
+        <div ref={ctaRef} className={`max-w-3xl mx-auto text-center transition-all duration-700 ${ctaInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <h2 className="font-bold text-3xl md:text-4xl text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Can&apos;t Decide? <span className="text-teal-300">We Can Help.</span>
+          </h2>
+          <p className="text-teal-200/70 mb-8 max-w-xl mx-auto">
+            Tell us how long you have, what kind of traveller you are, and your budget. We&apos;ll build a route that covers the best of the island in the time you have.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link href="/contact" className="inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-full text-sm transition-all hover:scale-105 hover:shadow-xl"
+              style={{ backgroundColor: CORAL }}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+              Build My Itinerary <ArrowIcon />
+            </Link>
+            <Link href="/packages" className="inline-flex items-center gap-2 font-bold px-8 py-4 rounded-full text-sm border-2 border-white/30 text-white hover:bg-white/10 transition-all">
+              Browse Packages
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

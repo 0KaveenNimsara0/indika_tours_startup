@@ -191,304 +191,74 @@ const tours = [
   },
 ];
 
-// ─── Hero ─────────────────────────────────────────────────────────────────────
-function Hero() {
-  return (
-    <section className="relative pt-32 pb-24 px-6 overflow-hidden" style={{ backgroundColor: TEAL }}>
-      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-10 bg-teal-300" />
-      <div className="absolute bottom-0 left-0 w-full pointer-events-none">
-        <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="w-full">
-          <path d="M0 30C360 60 1080 0 1440 30V60H0V30Z" fill="white" fillOpacity="0.06" />
-        </svg>
-      </div>
-      <div className="relative z-10 max-w-4xl mx-auto text-center" style={{ animation: "slideUp 0.7s ease forwards" }}>
-        <span className="inline-block text-teal-300 text-xs font-bold tracking-[0.2em] uppercase mb-5 border border-teal-400/30 px-4 py-1.5 rounded-full bg-teal-800/40">
-          6 Curated Tours · Fully Customisable
-        </span>
-        <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-          Find Your Perfect <span className="text-teal-300">Tour Package</span>
-        </h1>
-        <p className="text-teal-100/75 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
-          Every package is a starting point. We reshape them around your pace, interests, and budget — no extra charge for customisation.
-        </p>
-        <div className="flex flex-wrap justify-center gap-4 text-sm">
-          {["Free itinerary revisions", "No deposit to enquire", "24/7 guide support", "Licensed since 2006"].map(f => (
-            <span key={f} className="flex items-center gap-1.5 text-teal-200/80 bg-teal-800/30 px-4 py-1.5 rounded-full border border-teal-600/30">
-              <span className="text-teal-300">
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7"/></svg>
-              </span>
-              {f}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Filter Tabs ──────────────────────────────────────────────────────────────
-function FilterTabs({ active, setActive }: { active: string; setActive: (f: string) => void }) {
-  return (
-    <div className="sticky top-[56px] z-30 bg-white border-b border-teal-100 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 py-3 flex gap-2 overflow-x-auto">
-        {filters.map(f => (
-          <button key={f} onClick={() => setActive(f)}
-            className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${active === f ? "text-white scale-105 shadow-md" : "text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200"}`}
-            style={active === f ? { backgroundColor: TEAL } : {}}>
-            {f}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ─── Tour Card ────────────────────────────────────────────────────────────────
-function TourCard({ tour, idx, inView }: { tour: typeof tours[0]; idx: number; inView: boolean }) {
-  const [expanded, setExpanded] = useState(false);
-  const [itinOpen, setItinOpen] = useState(false);
-
-  return (
-    <div
-      className={`bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border-2 ${expanded ? "border-teal-400" : "border-transparent"} ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
-      style={{ transitionDelay: `${(idx % 3) * 100}ms` }}
-    >
-      {/* Image */}
-      <div className="relative h-64 overflow-hidden">
-        <img src={tour.image} alt={tour.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-        <div className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-teal-950/20 to-transparent" />
-
-        {/* Badge */}
-        <span className="absolute top-4 left-4 text-white text-xs font-bold px-3 py-1.5 rounded-full" style={{ backgroundColor: tour.badgeColor }}>
-          {tour.badge}
-        </span>
-
-        {/* Original price strikethrough */}
-        {tour.originalPrice && (
-          <div className="absolute top-4 right-4 bg-black/40 backdrop-blur-sm rounded-xl px-3 py-1.5 text-right">
-            <span className="text-teal-300/70 text-xs line-through block">${tour.originalPrice.toLocaleString()}</span>
-            <span className="text-white font-bold text-sm">${tour.price.toLocaleString()}</span>
-          </div>
-        )}
-
-        {/* Bottom info */}
-        <div className="absolute bottom-4 left-4 right-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="flex gap-0.5 text-yellow-400">{[1,2,3,4,5].map(s => <StarIcon key={s} />)}</div>
-            <span className="text-white text-xs font-semibold">{tour.rating} ({tour.reviews} reviews)</span>
-          </div>
-          <h3 className="text-white font-bold text-2xl leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-            {tour.name}
-          </h3>
-          <p className="text-teal-200/80 text-sm italic">{tour.tagline}</p>
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="p-7">
-        {/* Meta strip */}
-        <div className="flex flex-wrap gap-4 text-sm text-teal-600/80 mb-5 pb-5 border-b border-teal-100">
-          <span className="flex items-center gap-1.5 font-medium"><ClockIcon />{tour.days} Days / {tour.nights} Nights</span>
-          <span className="flex items-center gap-1.5"><UsersIcon />2–12 People</span>
-          <span className="flex items-center gap-1.5"><MapPinIcon />{tour.destinations.length} destinations</span>
-          <span className="ml-auto font-bold text-teal-950 text-lg">
-            from <span style={{ color: CORAL }}>${tour.price.toLocaleString()}</span>
-            <span className="text-teal-600/50 text-xs font-normal">/person</span>
-          </span>
-        </div>
-
-        {/* Destinations chips */}
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {tour.destinations.map((d, i) => (
-            <span key={d} className="text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2.5 py-1 rounded-full flex items-center gap-1">
-              {i < tour.destinations.length - 1 ? `${d} →` : d}
-            </span>
-          ))}
-        </div>
-
-        <p className="text-teal-700/70 text-sm leading-relaxed mb-5">{tour.shortDesc}</p>
-
-        {/* Expandable details */}
-        <div style={{ overflow: "hidden", maxHeight: expanded ? "1200px" : "0", transition: "max-height 0.5s ease", opacity: expanded ? 1 : 0 }}>
-          <div className="space-y-6 mb-6">
-            {/* Includes */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <p className="text-teal-800 text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <span className="text-teal-500"><CheckIcon /></span> What&apos;s Included
-                </p>
-                <ul className="space-y-2">
-                  {tour.includes.map(item => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-teal-700">
-                      <span className="text-teal-500 mt-0.5 flex-shrink-0"><CheckIcon /></span>{item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="text-teal-800 text-xs font-bold uppercase tracking-wider mb-3 text-red-400">✕ Not Included</p>
-                <ul className="space-y-2">
-                  {tour.excludes.map(item => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-teal-600/60">
-                      <span className="text-red-300 mt-0.5 flex-shrink-0">✕</span>{item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Day-by-day itinerary accordion */}
-            <div>
-              <button
-                className="w-full flex items-center justify-between text-left py-3 border-t border-teal-100"
-                onClick={() => setItinOpen(!itinOpen)}
-              >
-                <span className="text-teal-800 text-xs font-bold uppercase tracking-wider">Day-by-Day Itinerary</span>
-                <span className={`text-teal-500 transition-transform duration-300 ${itinOpen ? "rotate-180" : ""}`}><ChevronDown /></span>
-              </button>
-              <div style={{ overflow: "hidden", maxHeight: itinOpen ? "1200px" : "0", transition: "max-height 0.4s ease" }}>
-                <div className="space-y-3 pt-2">
-                  {tour.itinerary.map(day => (
-                    <div key={day.day} className="flex gap-4 p-4 rounded-xl bg-teal-50 border border-teal-100">
-                      <div className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold shadow"
-                        style={{ background: `linear-gradient(135deg, ${TEAL}, #0A4F4F)`, fontFamily: "'Playfair Display', serif" }}>
-                        {day.day}
-                      </div>
-                      <div>
-                        <p className="text-teal-950 font-semibold text-sm">{day.title}</p>
-                        <p className="text-teal-700/65 text-xs leading-relaxed mt-0.5">{day.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Action row */}
-        <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-teal-100">
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="flex items-center justify-center gap-1.5 text-teal-600 font-semibold text-sm hover:text-teal-800 transition-colors"
-          >
-            <span className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}><ChevronDown /></span>
-            {expanded ? "Hide details" : "View full details"}
-          </button>
-          <div className="flex gap-3 sm:ml-auto">
-            <a
-              href="https://wa.me/94771234567"
-              target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-semibold px-4 py-2.5 rounded-xl text-sm border-2 transition-all"
-              style={{ borderColor: "#25D366", color: "#25D366" }}
-              onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#25D366"; e.currentTarget.style.color = "white"; }}
-              onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = "#25D366"; }}
-            >
-              <WhatsappIcon /> Ask a Question
-            </a>
-            <Link
-              href={`/contact?tour=${tour.id}`}
-              className="flex items-center gap-1.5 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all hover:scale-105 hover:gap-2"
-              style={{ backgroundColor: CORAL }}
-              onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
-              onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}
-            >
-              Book This Tour <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Tours Grid ───────────────────────────────────────────────────────────────
-function ToursGrid({ filtered }: { filtered: typeof tours }) {
-  const { ref, inView } = useInView(0.05);
-  return (
-    <div ref={ref} className="space-y-8">
-      {filtered.map((tour, i) => <TourCard key={tour.id} tour={tour} idx={i} inView={inView} />)}
-    </div>
-  );
-}
-
-// ─── Custom Tour CTA ──────────────────────────────────────────────────────────
-function CustomTourCTA() {
-  const { ref, inView } = useInView();
-  return (
-    <section className="py-20 px-6" style={{ backgroundColor: SAND }}>
-      <div className="max-w-5xl mx-auto">
-        <div
-          ref={ref}
-          className={`bg-white rounded-3xl p-10 md:p-14 shadow-xl border-2 border-teal-100 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-        >
-          <div>
-            <span className="text-teal-600 text-xs font-bold tracking-widest uppercase">Don&apos;t See What You Need?</span>
-            <h2 className="font-bold text-3xl md:text-4xl text-teal-950 mt-2 mb-4 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Build a <span style={{ color: TEAL }}>Custom Tour</span> From Scratch
-            </h2>
-            <p className="text-teal-700/70 leading-relaxed mb-6">
-              Our packages are starting points. If none quite match what you have in mind — a specific region, a family with kids, a tight 5-day window, a photography focus — just tell us. We build fully bespoke itineraries at no extra charge.
-            </p>
-            <ul className="space-y-2.5 mb-8">
-              {["No extra cost for custom itineraries", "Unlimited revisions before you confirm", "Any combination of destinations", "Any duration, any budget level", "Solo, couple, family, or large group"].map(p => (
-                <li key={p} className="flex items-center gap-2.5 text-sm text-teal-800">
-                  <span className="w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center text-teal-600" style={{ backgroundColor: "#CDEDF0" }}><CheckIcon /></span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/contact" className="inline-flex items-center gap-2 text-white font-bold px-7 py-3.5 rounded-full text-sm transition-all hover:scale-105 hover:gap-3"
-                style={{ backgroundColor: CORAL }}
-                onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
-                onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
-                Plan a Custom Tour <ArrowIcon />
-              </Link>
-              <a href="https://wa.me/94771234567" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-bold px-7 py-3.5 rounded-full text-sm border-2 transition-all"
-                style={{ borderColor: "#25D366", color: "#25D366" }}
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#25D366"; e.currentTarget.style.color = "white"; }}
-                onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = "#25D366"; }}>
-                <WhatsappIcon /> WhatsApp Us
-              </a>
-            </div>
-          </div>
-          <div className="relative h-64 lg:h-full min-h-[240px] rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=800&q=80" alt="Custom tour" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-teal-950/40" />
-            <div className="absolute bottom-5 left-5 right-5 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-              <p className="text-white font-bold text-sm">Average response time</p>
-              <p className="text-teal-200 text-2xl font-black" style={{ fontFamily: "'Playfair Display', serif" }}>Under 4 hours</p>
-              <p className="text-teal-300/70 text-xs">Mon–Sat, 8am–8pm IST</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
-export default function PackagesPage() {
+export default function ToursPage() {
   const [activeFilter, setActiveFilter] = useState("All");
+  
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+  const [itinOpenCards, setItinOpenCards] = useState<Record<string, boolean>>({});
+
+  const toggleExpanded = (id: string) => setExpandedCards(prev => ({ ...prev, [id]: !prev[id] }));
+  const toggleItin = (id: string) => setItinOpenCards(prev => ({ ...prev, [id]: !prev[id] }));
+
+  const { ref: gridRef, inView: gridInView } = useInView(0.05);
+  const { ref: ctaRef, inView: ctaInView } = useInView();
 
   const filtered = tours.filter(t =>
     activeFilter === "All" || t.category.includes(activeFilter)
   );
 
   return (
-    <main className="min-h-screen" style={{ fontFamily: "'Inter', ui-sans-serif, system-ui" }}>
+    <main className="min-h-screen">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
         @keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
         * { scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
       `}</style>
 
+      {/* Hero */}
+      <section className="relative pt-32 pb-24 px-6 overflow-hidden" style={{ backgroundColor: TEAL }}>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-10 bg-teal-300" />
+        <div className="absolute bottom-0 left-0 w-full pointer-events-none">
+          <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="w-full">
+            <path d="M0 30C360 60 1080 0 1440 30V60H0V30Z" fill="white" fillOpacity="0.06" />
+          </svg>
+        </div>
+        <div className="relative z-10 max-w-4xl mx-auto text-center" style={{ animation: "slideUp 0.7s ease forwards" }}>
+          <span className="inline-block text-teal-300 text-xs font-bold tracking-[0.2em] uppercase mb-5 border border-teal-400/30 px-4 py-1.5 rounded-full bg-teal-800/40">
+            6 Curated Tours · Fully Customisable
+          </span>
+          <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Find Your Perfect <span className="text-teal-300">Tour Package</span>
+          </h1>
+          <p className="text-teal-100/75 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
+            Every package is a starting point. We reshape them around your pace, interests, and budget — no extra charge for customisation.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 text-sm">
+            {["Free itinerary revisions", "No deposit to enquire", "24/7 guide support", "Licensed since 2006"].map(f => (
+              <span key={f} className="flex items-center gap-1.5 text-teal-200/80 bg-teal-800/30 px-4 py-1.5 rounded-full border border-teal-600/30">
+                <span className="text-teal-300">
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7"/></svg>
+                </span>
+                {f}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <Hero />
-      <FilterTabs active={activeFilter} setActive={setActiveFilter} />
+      {/* Filter Tabs */}
+      <div className="sticky top-[56px] z-30 bg-white border-b border-teal-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 py-3 flex gap-2 overflow-x-auto">
+          {filters.map(f => (
+            <button key={f} onClick={() => setActiveFilter(f)}
+              className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${activeFilter === f ? "text-white scale-105 shadow-md" : "text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200"}`}
+              style={activeFilter === f ? { backgroundColor: TEAL } : {}}>
+              {f}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <section className="py-16 px-6 bg-white">
         <div className="max-w-5xl mx-auto">
@@ -504,13 +274,223 @@ export default function PackagesPage() {
           ) : (
             <>
               <p className="text-teal-600/60 text-sm mb-8">{filtered.length} package{filtered.length !== 1 ? "s" : ""} available</p>
-              <ToursGrid filtered={filtered} />
+              
+              <div ref={gridRef} className="space-y-8">
+                {filtered.map((tour, idx) => {
+                  const expanded = !!expandedCards[tour.id];
+                  const itinOpen = !!itinOpenCards[tour.id];
+
+                  return (
+                    <div
+                      key={tour.id}
+                      className={`bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border-2 ${expanded ? "border-teal-400" : "border-transparent"} ${gridInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
+                      style={{ transitionDelay: `${(idx % 3) * 100}ms` }}
+                    >
+                      {/* Image */}
+                      <div className="relative h-64 overflow-hidden">
+                        <img src={tour.image} alt={tour.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-teal-950/20 to-transparent" />
+
+                        {/* Badge */}
+                        <span className="absolute top-4 left-4 text-white text-xs font-bold px-3 py-1.5 rounded-full" style={{ backgroundColor: tour.badgeColor }}>
+                          {tour.badge}
+                        </span>
+
+                        {/* Original price strikethrough */}
+                        {tour.originalPrice && (
+                          <div className="absolute top-4 right-4 bg-black/40 backdrop-blur-sm rounded-xl px-3 py-1.5 text-right">
+                            <span className="text-teal-300/70 text-xs line-through block">${tour.originalPrice.toLocaleString()}</span>
+                            <span className="text-white font-bold text-sm">${tour.price.toLocaleString()}</span>
+                          </div>
+                        )}
+
+                        {/* Bottom info */}
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <div className="flex gap-0.5 text-yellow-400">{[1,2,3,4,5].map(s => <StarIcon key={s} />)}</div>
+                            <span className="text-white text-xs font-semibold">{tour.rating} ({tour.reviews} reviews)</span>
+                          </div>
+                          <h3 className="text-white font-bold text-2xl leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                            {tour.name}
+                          </h3>
+                          <p className="text-teal-200/80 text-sm italic">{tour.tagline}</p>
+                        </div>
+                      </div>
+
+                      {/* Body */}
+                      <div className="p-7">
+                        {/* Meta strip */}
+                        <div className="flex flex-wrap gap-4 text-sm text-teal-600/80 mb-5 pb-5 border-b border-teal-100">
+                          <span className="flex items-center gap-1.5 font-medium"><ClockIcon />{tour.days} Days / {tour.nights} Nights</span>
+                          <span className="flex items-center gap-1.5"><UsersIcon />2–12 People</span>
+                          <span className="flex items-center gap-1.5"><MapPinIcon />{tour.destinations.length} destinations</span>
+                          <span className="ml-auto font-bold text-teal-950 text-lg">
+                            from <span style={{ color: CORAL }}>${tour.price.toLocaleString()}</span>
+                            <span className="text-teal-600/50 text-xs font-normal">/person</span>
+                          </span>
+                        </div>
+
+                        {/* Destinations chips */}
+                        <div className="flex flex-wrap gap-1.5 mb-4">
+                          {tour.destinations.map((d, i) => (
+                            <span key={d} className="text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2.5 py-1 rounded-full flex items-center gap-1">
+                              {i < tour.destinations.length - 1 ? `${d} →` : d}
+                            </span>
+                          ))}
+                        </div>
+
+                        <p className="text-teal-700/70 text-sm leading-relaxed mb-5">{tour.shortDesc}</p>
+
+                        {/* Expandable details */}
+                        <div style={{ overflow: "hidden", maxHeight: expanded ? "1200px" : "0", transition: "max-height 0.5s ease", opacity: expanded ? 1 : 0 }}>
+                          <div className="space-y-6 mb-6">
+                            {/* Includes */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                              <div>
+                                <p className="text-teal-800 text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                  <span className="text-teal-500"><CheckIcon /></span> What&apos;s Included
+                                </p>
+                                <ul className="space-y-2">
+                                  {tour.includes.map(item => (
+                                    <li key={item} className="flex items-start gap-2 text-sm text-teal-700">
+                                      <span className="text-teal-500 mt-0.5 flex-shrink-0"><CheckIcon /></span>{item}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <div>
+                                <p className="text-teal-800 text-xs font-bold uppercase tracking-wider mb-3 text-red-400">✕ Not Included</p>
+                                <ul className="space-y-2">
+                                  {tour.excludes.map(item => (
+                                    <li key={item} className="flex items-start gap-2 text-sm text-teal-600/60">
+                                      <span className="text-red-300 mt-0.5 flex-shrink-0">✕</span>{item}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+
+                            {/* Day-by-day itinerary accordion */}
+                            <div>
+                              <button
+                                className="w-full flex items-center justify-between text-left py-3 border-t border-teal-100"
+                                onClick={() => toggleItin(tour.id)}
+                              >
+                                <span className="text-teal-800 text-xs font-bold uppercase tracking-wider">Day-by-Day Itinerary</span>
+                                <span className={`text-teal-500 transition-transform duration-300 ${itinOpen ? "rotate-180" : ""}`}><ChevronDown /></span>
+                              </button>
+                              <div style={{ overflow: "hidden", maxHeight: itinOpen ? "1200px" : "0", transition: "max-height 0.4s ease" }}>
+                                <div className="space-y-3 pt-2">
+                                  {tour.itinerary.map(day => (
+                                    <div key={day.day} className="flex gap-4 p-4 rounded-xl bg-teal-50 border border-teal-100">
+                                      <div className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold shadow"
+                                        style={{ background: `linear-gradient(135deg, ${TEAL}, #0A4F4F)`, fontFamily: "'Playfair Display', serif" }}>
+                                        {day.day}
+                                      </div>
+                                      <div>
+                                        <p className="text-teal-950 font-semibold text-sm">{day.title}</p>
+                                        <p className="text-teal-700/65 text-xs leading-relaxed mt-0.5">{day.desc}</p>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Action row */}
+                        <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-teal-100">
+                          <button
+                            onClick={() => toggleExpanded(tour.id)}
+                            className="flex items-center justify-center gap-1.5 text-teal-600 font-semibold text-sm hover:text-teal-800 transition-colors"
+                          >
+                            <span className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}><ChevronDown /></span>
+                            {expanded ? "Hide details" : "View full details"}
+                          </button>
+                          <div className="flex gap-3 sm:ml-auto">
+                            <a
+                              href="https://wa.me/94771234567"
+                              target="_blank" rel="noopener noreferrer"
+                              className="flex items-center gap-1.5 font-semibold px-4 py-2.5 rounded-xl text-sm border-2 transition-all"
+                              style={{ borderColor: "#25D366", color: "#25D366" }}
+                              onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#25D366"; e.currentTarget.style.color = "white"; }}
+                              onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = "#25D366"; }}
+                            >
+                              <WhatsappIcon /> Ask a Question
+                            </a>
+                            <Link
+                              href={`/contact?tour=${tour.id}`}
+                              className="flex items-center gap-1.5 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all hover:scale-105 hover:gap-2"
+                              style={{ backgroundColor: CORAL }}
+                              onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
+                              onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}
+                            >
+                              Book This Tour <ArrowIcon />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </>
           )}
         </div>
       </section>
 
-      <CustomTourCTA />
+      {/* Custom Tour CTA */}
+      <section className="py-20 px-6" style={{ backgroundColor: SAND }}>
+        <div className="max-w-5xl mx-auto">
+          <div
+            ref={ctaRef}
+            className={`bg-white rounded-3xl p-10 md:p-14 shadow-xl border-2 border-teal-100 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center transition-all duration-700 ${ctaInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          >
+            <div>
+              <span className="text-teal-600 text-xs font-bold tracking-widest uppercase">Don&apos;t See What You Need?</span>
+              <h2 className="font-bold text-3xl md:text-4xl text-teal-950 mt-2 mb-4 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Build a <span style={{ color: TEAL }}>Custom Tour</span> From Scratch
+              </h2>
+              <p className="text-teal-700/70 leading-relaxed mb-6">
+                Our packages are starting points. If none quite match what you have in mind — a specific region, a family with kids, a tight 5-day window, a photography focus — just tell us. We build fully bespoke itineraries at no extra charge.
+              </p>
+              <ul className="space-y-2.5 mb-8">
+                {["No extra cost for custom itineraries", "Unlimited revisions before you confirm", "Any combination of destinations", "Any duration, any budget level", "Solo, couple, family, or large group"].map(p => (
+                  <li key={p} className="flex items-center gap-2.5 text-sm text-teal-800">
+                    <span className="w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center text-teal-600" style={{ backgroundColor: "#CDEDF0" }}><CheckIcon /></span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="/contact" className="inline-flex items-center gap-2 text-white font-bold px-7 py-3.5 rounded-full text-sm transition-all hover:scale-105 hover:gap-3"
+                  style={{ backgroundColor: CORAL }}
+                  onMouseEnter={e => (e.currentTarget.style.backgroundColor = CORAL_DARK)}
+                  onMouseLeave={e => (e.currentTarget.style.backgroundColor = CORAL)}>
+                  Plan a Custom Tour <ArrowIcon />
+                </Link>
+                <a href="https://wa.me/94771234567" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-bold px-7 py-3.5 rounded-full text-sm border-2 transition-all"
+                  style={{ borderColor: "#25D366", color: "#25D366" }}
+                  onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#25D366"; e.currentTarget.style.color = "white"; }}
+                  onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = "#25D366"; }}>
+                  <WhatsappIcon /> WhatsApp Us
+                </a>
+              </div>
+            </div>
+            <div className="relative h-64 lg:h-full min-h-[240px] rounded-2xl overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=800&q=80" alt="Custom tour" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-teal-950/40" />
+              <div className="absolute bottom-5 left-5 right-5 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                <p className="text-white font-bold text-sm">Average response time</p>
+                <p className="text-teal-200 text-2xl font-black" style={{ fontFamily: "'Playfair Display', serif" }}>Under 4 hours</p>
+                <p className="text-teal-300/70 text-xs">Mon–Sat, 8am–8pm IST</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
     </main>
   );
