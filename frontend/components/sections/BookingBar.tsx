@@ -4,7 +4,7 @@ import { Icons, CORAL, CORAL_DARK, TEAL } from "../icons";
 
 export default function BookingBar() {
   return (
-    <section className="relative z-20 -mt-10 mx-auto max-w-5xl px-6">
+    <section className="relative z-20 py-16 mx-auto max-w-5xl px-6">
       <div className="rounded-2xl shadow-2xl p-6 md:p-8" style={{ backgroundColor: TEAL }}>
         <p className="text-teal-200 text-xs font-bold tracking-widest uppercase mb-5">Start Planning Your Journey</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
