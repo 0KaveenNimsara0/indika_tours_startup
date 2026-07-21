@@ -13,6 +13,7 @@ export const heroSlides = [
   { location: "Ella", region: "Hill Country", image: "https://images.unsplash.com/photo-1566766189268-ecac9118f2b7?w=1800&q=85", tagline: "Breathe in the tea-scented highlands." },
   { location: "Galle Fort", region: "Dutch Colonial", image: "https://images.unsplash.com/photo-1654561773591-57b9413c45c0?w=1800&q=85", tagline: "Walk through four centuries of history." },
   { location: "Yala", region: "National Park", image: "https://images.unsplash.com/photo-1603789764099-52b21a871336?w=1800&q=85", tagline: "Eye-to-eye with the wild." },
+  { location: "koggala", region: "Adventure", image: "https://images.pexels.com/photos/5042817/pexels-photo-5042817.jpeg?w=1800&q=85", tagline: "Discover the hidden gems of the south coast." },
 ];
 
 export const experienceTabs = [
