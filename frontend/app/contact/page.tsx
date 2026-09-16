@@ -143,6 +143,7 @@ export default function ContactPage() {
   const { ref: formRef, inView: formInView } = useInView(0.05);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { ref: mapRef, inView: mapInView } = useInView(0.1);
   const { ref: faqRef, inView: faqInView } = useInView(0.05);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -150,21 +151,47 @@ export default function ContactPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage(null);
     const form = e.currentTarget;
-    const data = new FormData(form);
+    const formData = new FormData(form);
+
+    const payload = {
+      firstName: (formData.get("first_name") as string) || "",
+      lastName: (formData.get("last_name") as string) || "",
+      email: (formData.get("email") as string) || "",
+      phone: (formData.get("phone") as string) || "",
+      country: (formData.get("country") as string) || "",
+      destination: (formData.get("destination") as string) || "",
+      travelDate: (formData.get("travel_date") as string) || "",
+      groupSize: (formData.get("group_size") as string) || "",
+      duration: (formData.get("duration") as string) || "",
+      budget: (formData.get("budget") as string) || "",
+      message: (formData.get("message") as string) || "",
+      referral: (formData.get("referral") as string) || "",
+      botcheck: (formData.get("botcheck") as string) || "",
+    };
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        body: data,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
       });
-      if (res.ok) {
+
+      const data = await res.json().catch(() => null);
+
+      if (res.ok && data?.success) {
         setSubmitted(true);
         form.reset();
+      } else {
+        setErrorMessage(
+          data?.error || "Failed to send enquiry. Please check your fields and try again."
+        );
       }
     } catch {
-      // fallback: still show success so user isn't confused
-      setSubmitted(true);
+      setErrorMessage("Network error. Please try again or reach us directly on WhatsApp.");
     } finally {
       setLoading(false);
     }
@@ -319,20 +346,21 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Web3Forms access key — replace with your own from web3forms.com */}
+                  {/* Honeypot spam field: must remain empty */}
                   <input
-                    type="hidden"
-                    name="access_key"
-                    value="YOUR_WEB3FORMS_ACCESS_KEY"
+                    type="text"
+                    name="botcheck"
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
                   />
-                  <input
-                    type="hidden"
-                    name="subject"
-                    value="New Tour Enquiry — Indika Tours"
-                  />
-                  <input type="hidden" name="redirect" value="false" />
-                  {/* Honeypot spam field */}
-                  <input type="checkbox" name="botcheck" className="hidden" />
+
+                  {errorMessage && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 flex items-start gap-3">
+                      <span className="text-red-500 font-bold">✕</span>
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
 
                   {/* Name row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
